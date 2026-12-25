@@ -1,0 +1,166 @@
+/* Semantic palette: every workspace and writing surface uses these same roles. */
+:root {
+  color-scheme: dark;
+  --bg-app: #191b1c;
+  --bg-board: #141414;
+  --surface-panel: #222625;
+  --surface-card: #2b302e;
+  --surface-control: #293127;
+  --surface-writing: #1d231e;
+  --surface-hover: #414936;
+  --surface-note: #3b3728;
+  --text-primary: #e0e4d5;
+  --text-secondary: #929e86;
+  --text-placeholder: #6d736f;
+  --border: #303332;
+  --border-strong: #4b5148;
+  --accent: #deb472;
+  --accent-surface: #373124;
+  --selection-bg: #35342b;
+  --selection-text: #e7d9b8;
+  --selection-border: #d5b77a;
+  --focus-ring: #deb472;
+  --button-bg: #deb472;
+  --button-hover: #e5bf82;
+  --button-text: #302819;
+  --success-bg: #384034;
+  --success-text: #b4bea7;
+  --draft-bg: #494332;
+  --draft-text: #dbc38f;
+  --danger-text: #b48d79;
+  --edge-color: #82735c;
+  --edge-label: #c4b69e;
+  --edge-label-bg: #242525;
+  --board-dot: #383a39;
+  --minimap-scene: #434b49;
+  --minimap-note: #665936;
+  --minimap-mask: rgba(20, 22, 22, .6);
+  --backdrop: rgba(16, 21, 16, .72);
+  --shadow-card: 0 5px 14px rgba(0, 0, 0, .2);
+  --shadow-dialog: 0 24px 100px rgba(0, 0, 0, .33);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-app: #e5e0d4;
+  --bg-board: #e5e0d4;
+  --surface-panel: #ede8dc;
+  --surface-card: #e3dfd2;
+  --surface-control: #e0ddcf;
+  --surface-writing: #f0ebdf;
+  --surface-hover: #dad9cc;
+  --surface-note: #e6dcc0;
+  --text-primary: #30362f;
+  --text-secondary: #535b4e;
+  --text-placeholder: #535b4e;
+  --border: #b5b7a6;
+  --border-strong: #777e6d;
+  --accent: #73501c;
+  --accent-surface: #e0d5bd;
+  --selection-bg: #d9cfb8;
+  --selection-text: #4f3b1e;
+  --selection-border: #73501c;
+  --focus-ring: #73501c;
+  --button-bg: #c5a16a;
+  --button-hover: #ceb17f;
+  --button-text: #282d26;
+  --success-bg: #d6ddc7;
+  --success-text: #425236;
+  --draft-bg: #e2d6b9;
+  --draft-text: #6b4c1e;
+  --danger-text: #963e2c;
+  --edge-color: #7d6b49;
+  --edge-label: #4f3b1e;
+  --edge-label-bg: #ede8dc;
+  --board-dot: #c9c6b9;
+  --minimap-scene: #777e6d;
+  --minimap-note: #8d7543;
+  --minimap-mask: rgba(229, 224, 212, .6);
+  --backdrop: rgba(42, 47, 40, .5);
+  --shadow-card: 0 4px 12px rgba(60, 52, 33, .07);
+  --shadow-dialog: 0 20px 70px rgba(60, 52, 33, .2);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-control);
+  color: var(--accent);
+  font-size: 11px;
+}
+/* State colors are opaque surface colors; text and complete components never fade. */
+button:hover:not(.primary-button) { background: var(--surface-hover); }
+.primary-button:hover { background: var(--button-hover); }
+button:active:not(.primary-button) { background: var(--selection-bg); }
+.story-card:hover:not(.is-selected) { border-color: var(--text-secondary); }
+.story-card.is-selected, .note.is-selected {
+  border-color: var(--selection-border);
+  outline: 1px solid var(--selection-border);
+  outline-offset: 1px;
+  box-shadow: var(--shadow-card);
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+.react-flow__node.selectable:focus-visible, .react-flow__edge:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.react-flow__edge:focus-visible .react-flow__edge-path {
+  stroke: var(--focus-ring);
+  stroke-width: 2.5;
+}
+input::placeholder, textarea::placeholder { color: var(--text-placeholder); opacity: 1; }
+input, textarea { caret-color: var(--text-primary); }
+@media (max-width: 950px) {
+  .theme-toggle { padding: 7px; }
+  .theme-toggle span { display: none; }
+}
+
+/* Original dark-theme details. The refined light palette above stays independent. */
+:root:not([data-theme='light']) {
+  --dark-header: #1d2020;
+  --dark-outline: #202323;
+  --dark-toolbar: #222525;
+  --dark-note-text: #cec3a0;
+  --dark-note-label: #c9b57e;
+  --dark-note-border: #5d5335;
+  --dark-preview: #a9b29d;
+  --dark-card-label: #9aa48e;
+  --dark-card-footer: #454d3f;
+  --dark-handle: #a79c7c;
+  --dark-writing-text: #c5cdbb;
+  --dark-editor-text: #d4dbc9;
+  --dark-editor-muted: #94a187;
+  --dark-editor-border: #3a4334;
+}
+:root:not([data-theme='light']) .topbar { background: var(--dark-header); }
+:root:not([data-theme='light']) .outline { background: var(--dark-outline); }
+:root:not([data-theme='light']) .board-toolbar { background: var(--dark-toolbar); }
+:root:not([data-theme='light']) .story-card p { color: var(--dark-preview); }
+:root:not([data-theme='light']) .card-eyebrow { color: var(--dark-card-label); }
+:root:not([data-theme='light']) .story-card footer { border-color: var(--dark-card-footer); }
+:root:not([data-theme='light']) .story-card.note { border-color: var(--dark-note-border); }
+:root:not([data-theme='light']) .note p { color: var(--dark-note-text); }
+:root:not([data-theme='light']) .note .card-eyebrow { color: var(--dark-note-label); }
+:root:not([data-theme='light']) .story-card.is-selected,
+:root:not([data-theme='light']) .note.is-selected { outline: none; border-color: var(--selection-border); }
+:root:not([data-theme='light']) .react-flow__handle { border-color: var(--dark-handle) !important; }
+:root:not([data-theme='light']) .writing-area { color: var(--dark-writing-text); }
+:root:not([data-theme='light']) .note-writing { color: var(--dark-note-text); }
+:root:not([data-theme='light']) .theme-toggle { background: transparent; border-color: var(--border); }
+:root:not([data-theme='light']) .scene-editor,
+:root:not([data-theme='light']) .scene-editor-header,
+:root:not([data-theme='light']) .scene-editor-footer {
+  background: var(--surface-panel);
+  border-color: var(--dark-editor-border);
+}
+:root:not([data-theme='light']) .scene-editor-title,
+:root:not([data-theme='light']) .scene-editor-text { color: var(--dark-editor-text); }
+:root:not([data-theme='light']) .scene-editor-text:focus-visible { box-shadow: none; }
+:root:not([data-theme='light']) .scene-editor-close,
+:root:not([data-theme='light']) .scene-editor-footer,
+:root:not([data-theme='light']) .scene-editor-header select { color: var(--dark-editor-muted); }
+:root:not([data-theme='light']) .scene-editor-header select { background: var(--surface-panel); border-color: var(--dark-editor-border); }

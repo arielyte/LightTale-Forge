@@ -1,0 +1,294 @@
+/* Style the small control that opens the full writing editor. */
+.open-editor-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--accent);
+  background: transparent;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.open-editor-button:hover { background: var(--surface-hover); }
+.writing-heading { gap: 8px; flex-wrap: wrap; }
+.writing-heading > span { margin-left: auto; }
+/* Size the writing dialog and choose its default colors. */
+.scene-editor {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100vw - 64px);
+  max-width: 1800px;
+  height: calc(100dvh - 64px);
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-writing);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+/* Stack the header, writing area, and footer when the dialog is open. */
+.scene-editor[open] { display: flex; flex-direction: column; }
+/* Dim the board behind the open editor. */
+.scene-editor::backdrop { background: var(--backdrop); }
+/* Place the title and status controls above the writing area. */
+.scene-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--border);
+}
+.scene-editor-mark { color: var(--accent); flex-shrink: 0; }
+.scene-editor-title {
+  min-width: 0;
+  flex: 1;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+.scene-editor-header select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface-writing);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.scene-editor-close { padding: 7px; color: var(--text-secondary); }
+/* Let the writing area use the space between the header and footer. */
+.scene-editor-page { flex: 1; min-height: 0; display: flex; padding: 0 24px; }
+/* Make the textarea fill the writing area. */
+.scene-editor-text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 860px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 48px 18px 70px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.95;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+/* A solid focus rule keeps the writing column borderless, without a glow. */
+.scene-editor-text:focus-visible { outline: none; box-shadow: inset 2px 0 0 var(--focus-ring); }
+/* Show the word count and save status below the writing area. */
+.scene-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 14px 26px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.scene-editor-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.scene-editor-footer .editor-save-error { color: var(--danger-text); }
+/* Apply these layout changes when the browser is 760 pixels wide or narrower. */
+@media (max-width: 760px) {
+  .scene-editor { width: calc(100vw - 24px); height: calc(100dvh - 24px); }
+  .scene-editor-header { gap: 10px; padding: 14px; }
+  .scene-editor-title { font-size: 18px; }
+  .scene-editor-mark { display: none; }
+  .scene-editor-page { padding: 0 12px; }
+  .scene-editor-text { padding: 28px 10px 45px; font-size: 17px; }
+}
+/* Place the title and status controls above the writing area. */
+.scene-editor-header, .scene-editor-footer { background: var(--surface-panel); }
+.scene-editor-header select { background: var(--surface-control); }
+
+/* Apply these layout changes when the browser is 1024 pixels wide or narrower. */
+@media (max-width: 1024px) {
+  .scene-editor { width: calc(100vw - 16px); height: calc(100dvh - 16px); }
+  .scene-editor-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px; }
+  .scene-editor-mark { display: none; }
+  .scene-editor-title { grid-column: 1; grid-row: 1; font-size: 18px; min-height: 44px; }
+  .scene-editor-close { grid-column: 2; grid-row: 1; min-width: 44px; min-height: 44px; }
+  .scene-editor-header select { grid-column: 1 / -1; font-size: 16px; min-height: 44px; }
+  .scene-editor-page { padding: 0 8px; }
+  .scene-editor-text { font-size: 18px; line-height: 1.7; padding: 20px 8px; }
+  .scene-editor-footer { flex-wrap: wrap; gap: 8px; padding: 8px 12px; min-height: 44px; }
+}
+
+/* Saved manuscripts share the library palette. The local demo keeps its own theme. */
+.app-shell.saved-story dialog.scene-editor {
+  width: min(1380px, 94vw);
+  height: 92dvh;
+  border: 0;
+  background: var(--paper);
+  font: 14px/1.4 "Forge Sans", sans-serif;
+  color: var(--text-primary);
+  --dark-editor-text: var(--text-primary);
+  --dark-editor-muted: var(--text-secondary);
+  --dark-editor-border: var(--border);
+  --gutter: clamp(20px, 3vw, 48px);
+  overflow: auto;
+}
+.saved-story .scene-editor::backdrop { background: rgb(18 17 20 / 78%); }
+.saved-story .scene-editor .scene-editor-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--charcoal);
+  padding: 20px var(--gutter);
+  color: var(--ivory);
+  --dark-editor-text: currentColor;
+  --dark-editor-muted: currentColor;
+  --focus-ring: var(--sage);
+}
+/* Place the decorative chart behind the saved editor's header controls. */
+.editor-chart {
+  position: absolute;
+  z-index: -1;
+  right: 9%;
+  height: 100%;
+  color: var(--sage);
+  opacity: .23;
+  pointer-events: none;
+}
+.saved-story .scene-editor-mark { display: block; color: var(--sage); width: 26px; height: 26px; }
+.saved-story .scene-editor-title {
+  font: clamp(24px, 2.4vw, 34px)/1.25 var(--display);
+  color: inherit;
+  padding: 8px 4px 3px;
+  text-overflow: ellipsis;
+}
+.saved-story .scene-editor-title:focus { text-overflow: clip; }
+.saved-story .scene-editor-title::placeholder { color: var(--muted); }
+.saved-story dialog.scene-editor .scene-editor-header select,
+.saved-story .scene-editor .scene-editor-close {
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  background: var(--charcoal);
+  border: 1px solid #88858b;
+  border-radius: 8px;
+  font: 16px "Forge Sans", sans-serif;
+  color-scheme: dark;
+}
+.saved-story .scene-editor .scene-editor-close { display: grid; place-items: center; }
+.saved-story dialog.scene-editor .scene-editor-header :is(select, button):hover {
+  background: var(--primary);
+  border-color: var(--sage);
+}
+.saved-story .scene-editor-page {
+  min-height: 7rem;
+  padding: 0 var(--gutter);
+}
+.saved-story .scene-editor-text {
+  max-width: 62ch;
+  padding: clamp(26px, 6vh, 70px) 12px 12vh;
+  font: 21px/1.75 var(--display);
+  caret-color: var(--accent);
+  scrollbar-color: var(--field-edge) transparent;
+}
+.saved-story .scene-editor-text::placeholder { color: var(--text-placeholder); }
+.saved-story .scene-editor:has(.scene-editor-text:focus-visible) .scene-editor-header { border-bottom-color: var(--accent); }
+.saved-story .scene-editor :is(input,textarea)::selection { color: var(--charcoal); background: var(--sage); }
+.saved-story .scene-editor .scene-editor-footer {
+  gap: 6px 18px;
+  padding: 10px var(--gutter);
+  background: var(--paper);
+  font-size: 14px;
+  min-height: 56px;
+  font-variant-numeric: tabular-nums;
+}
+.saved-story .scene-editor-footer > :first-child { margin-right: auto; }
+.saved-story .scene-editor-footer [role=status]:not(.editor-save-error) { color: var(--success-text); }
+.saved-story .scene-editor-footer .subtle-button {
+  min-height: 44px;
+  color: var(--text-primary);
+  background: var(--surface-panel);
+  border: 1px solid var(--field-edge);
+  font: inherit;
+}
+.saved-story .scene-editor-footer .subtle-button:hover { background: var(--surface-hover); }
+/* Apply these layout changes when the browser is 1024 pixels wide or narrower. */
+@media (max-width: 1024px) {
+  .app-shell.saved-story dialog.scene-editor { width: 100%; height: 100dvh; border-radius: 0; }
+  .saved-story .scene-editor .scene-editor-header {
+    display: flex;
+    padding-block: 12px;
+    gap: 10px;
+  }
+}
+/* Apply these layout changes when the browser is 620 pixels wide or narrower. */
+@media (max-width: 620px) {
+  .app-shell.saved-story dialog.scene-editor { --gutter: 16px; }
+  .saved-story .scene-editor .scene-editor-header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    padding-block: 8px 12px;
+    gap: 4px 12px;
+  }
+  .saved-story .scene-editor-mark { display: none; }
+  .saved-story .scene-editor-header select { grid-column: 1; justify-self: start; }
+  .saved-story .scene-editor-title { padding-inline: 0; }
+  .editor-chart { right: -86px; opacity: .16; mask-image: linear-gradient(transparent, black 65%); }
+  .saved-story .scene-editor-page { padding: 0 6px; }
+  .saved-story .scene-editor-text { font-size: 19px; line-height: 1.65; padding-top: 26px; }
+  .saved-story .scene-editor .scene-editor-footer { font-size: 13px; gap: 4px 10px; }
+}
+/* Run these animations only when the user allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Apply these layout changes when the browser is 1025 pixels wide or wider. */
+  @media (min-width: 1025px) {
+    .saved-story .scene-editor { --entry-offset: min(6px, 3dvh); }
+  }
+  .saved-story .scene-editor[open] { animation: manuscript-in .24s var(--ease); }
+  .saved-story .scene-editor[open]::backdrop { animation: chart-dim .2s ease-out; }
+  .saved-story .scene-editor.leaving { animation: manuscript-out .14s ease-in forwards; }
+  .saved-story .scene-editor.leaving::backdrop { animation: chart-dim .14s ease-in reverse forwards; }
+  .saved-story .scene-editor :is(button,select) { transition: background-color .15s, border-color .15s; }
+}
+/* Fade and move the editor into view. */
+@keyframes manuscript-in { from { opacity: 0; translate: 0 var(--entry-offset, 0px); } }
+/* Fade and move the editor as it closes. */
+@keyframes manuscript-out { to { opacity: 0; translate: 0 var(--entry-offset, 0px); } }
+/* Fade the chart in as the editor opens. */
+@keyframes chart-dim { from { opacity: 0; } }
+
+/* Keep the engraving in the margins, away from the writing measure. */
+.saved-story .scene-editor-page {
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse at top,#aabdb312,transparent 75%);
+}
+.saved-story .scene-editor-page::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  pointer-events:none; filter:saturate(.4); opacity:.38;
+  background:url('/library/night.webp') center bottom/cover;
+  mask-image:linear-gradient(90deg,black,transparent calc(50% - 30ch),transparent calc(50% + 30ch),black);
+}
+.saved-story .scene-editor .scene-editor-text {
+  background:var(--paper); border-inline:1px solid var(--border);
+  padding-inline:clamp(18px,3vw,44px);
+  max-width:66ch;
+}
+@media(max-width:850px) {
+  .saved-story .scene-editor .scene-editor-text { padding-inline:12px; border:none; }
+  .saved-story .scene-editor-page::before { display:none; }
+}
