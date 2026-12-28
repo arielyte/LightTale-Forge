@@ -6,6 +6,7 @@
   <a href="#try-the-board">Try the board</a> ·
   <a href="docs/images/tour.gif">Watch the tour</a> ·
   <a href="docs/guide.md#run-locally">Set up the full app</a> ·
+  <a href="#write-in-obsidian">Obsidian theme</a> ·
   <a href="docs/guide.md#verification">Run the tests</a>
 </p>
 
@@ -57,6 +58,14 @@ On smaller screens, switch between **Outline**, **Board** and **Edit**. Tap a pr
 ## How saving works
 
 In a signed-in workspace, **Saved** means the server acknowledged the write. If a save fails, retry it or [recover a browser draft](docs/guide.md#recover-unsaved-drafts) on the same device, browser profile and origin. If another tab has changed the scene, review the conflict before overwriting its version.
+
+## Write in Obsidian
+
+Bring the lighthouse, map contours and literary typography to your vault. The **LightTale Forge** theme includes dark and light modes, runs offline and requires no plugins. It changes how your notes look and keeps them separate from the web app.
+
+[Download the theme ZIP](https://github.com/arielyte/LightTale-Forge/raw/refs/heads/main/obsidian/LightTale-Forge-1.0.0.zip) · [Installation and sample note](obsidian/README.md) · [Light mode preview](obsidian/previews/light.jpg)
+
+[![Dark theme preview with the Greyhaven manuscript in a sample Obsidian pane](obsidian/previews/dark.jpg)](obsidian/README.md)
 
 ## Under the hood
 
